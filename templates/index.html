@@ -1,5 +1,10 @@
 <h1>Мои игры</h1>
 
+<form action="/games">
+    <input type="text" name="term" value="{{ term }}">
+    <button>Найти</button>
+</form>
+
 <a href="/games/new">Добавить игру</a>
 
 <ul>
@@ -7,6 +12,9 @@
     <li>
         {{ game.name }} - {{ game.genre }}
         <a href="/games/{{ game.id }}/edit">изменить</a>
+        <form action="/games/{{ game.id }}/delete" method="post">
+            <button>удалить</button>
+        </form>
     </li>
     {% endfor %}
 </ul>

@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect
+from flask import Flask, render_template, request, redirect, abort
 
 app = Flask(__name__)
 
@@ -14,16 +14,22 @@ def find_game(id):
     for game in games:
         if game['id'] == id:
             return game
+    abort(404)
 
 
 @app.route('/')
 def home():
-    return 'Hello'
+    return redirect('/games')
 
 
 @app.route('/games')
 def index():
-    return render_template('index.html', games=games)
+    term = request.args.get('term', '')
+    result = []
+    for game in games:
+        if term.lower() in game['name'].lower():
+            result.append(game)
+    return render_template('index.html', games=result, term=term)
 
 
 @app.route('/games/new')
@@ -55,6 +61,13 @@ def update(id):
     game = find_game(id)
     game['name'] = request.form['name']
     game['genre'] = request.form['genre']
+    return redirect('/games')
+
+
+@app.route('/games/<int:id>/delete', methods=['POST'])
+def delete(id):
+    game = find_game(id)
+    games.remove(game)
     return redirect('/games')
 
 
