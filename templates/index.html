@@ -1,0 +1,9 @@
+<h1>Мои игры</h1>
+
+<ul>
+    {% for game in games %}
+    <li>
+        {{ game.name }} - {{ game.genre }}
+    </li>
+    {% endfor %}
+</ul>
