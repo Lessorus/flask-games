@@ -1,9 +1,12 @@
 <h1>Мои игры</h1>
 
+<a href="/games/new">Добавить игру</a>
+
 <ul>
     {% for game in games %}
     <li>
         {{ game.name }} - {{ game.genre }}
+        <a href="/games/{{ game.id }}/edit">изменить</a>
     </li>
     {% endfor %}
 </ul>
